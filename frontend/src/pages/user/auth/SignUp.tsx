@@ -13,7 +13,9 @@ import { useNavigate } from "react-router-dom";
 
 export default function SignUpPage() {
   const navigate = useNavigate();
-  const isLoggedIn = useAuthStore((state: { accessToken: any; }) => !!state.accessToken);
+  const isLoggedIn = useAuthStore(
+    (state: { accessToken: any }) => !!state.accessToken,
+  );
 
   useEffect(() => {
     if (isLoggedIn) {
@@ -39,6 +41,7 @@ export default function SignUpPage() {
       const res = await authService.signup(data);
 
       toast.success(res.data.message || "Account created!");
+      navigate("/auth/login");
       reset();
     } catch (err: any) {
       toast.error(err.message || "Something went wrong");
